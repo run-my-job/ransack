@@ -1,12 +1,10 @@
 name: rubocop
 
-on:
-  push:
-  pull_request:
+on: push
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     steps:
       - uses: actions/checkout@v2

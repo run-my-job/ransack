@@ -1,14 +1,10 @@
 name: test
 
-on:
-  push:
-    branches:
-      - main
-  pull_request:
+on: push
 
 jobs:
   sqlite3:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -36,7 +32,7 @@ jobs:
         run: bundle exec rspec
 
   mysql:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -74,7 +70,7 @@ jobs:
         run: bundle exec rspec
 
   postgis:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
@@ -119,7 +115,7 @@ jobs:
         run: bundle exec rspec
 
   postgres:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
@@ -168,7 +164,7 @@ jobs:
         run: bundle exec rspec
 
   bug-report-templates:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v2
       - name: Set up Ruby
